@@ -490,7 +490,7 @@ mysqli_close($conn);
         latInput.value = '';
         lngInput.value = '';
       } else {
-        statusDiv.innerHTML = `<span style="color:var(--red);">✗ Geocoding error: ${status}</span>`;
+        statusDiv.innerHTML = `<span style="color:var(--muted);">Map lookup is unavailable right now, but your location will still be saved as typed.</span>`;
         latInput.value = '';
         lngInput.value = '';
       }
@@ -519,12 +519,9 @@ mysqli_close($conn);
   }
 
   function validateForm() {
-    const lat = document.getElementById('serviceAreaLatitude').value;
-    const lng = document.getElementById('serviceAreaLongitude').value;
-    if (!lat || !lng) {
-      alert('Please enter a valid location and wait for it to be geocoded.');
-      return false;
-    }
+    // Location is optional and best-effort: geocoding failing (API outage,
+    // an address Google can't resolve, etc.) must never block signup itself.
+    // The typed address still saves even without lat/lng coordinates.
     return true;
   }
 </script>
