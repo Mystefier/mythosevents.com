@@ -68,6 +68,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Validate and sanitize the email address
     $email = filter_var($email, FILTER_VALIDATE_EMAIL);
 
+    // Require at least one role so we know what the applicant has to offer —
+    // everything else above (message, description, website) is genuinely optional
+    if (empty($selectedRoles)) {
+        mysqli_close($conn);
+        $statusType = 'error';
+        $statusMessage = 'Please choose at least one way you want to be involved.';
+        goto renderError;
+    }
+
     // Check if the email is valid
     if ($email) {
         // Check for an existing passwordless row (e.g. a subscriber-only stub) —

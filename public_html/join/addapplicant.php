@@ -338,7 +338,7 @@ mysqli_close($conn);
       <!-- ROLES -->
       <div class="form-section">
         <div class="section-label">How Do You Want to Be Involved?</div>
-        <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Choose all that apply — you can always update this later.</p>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Choose at least one — you can always update this later.</p>
         <div class="checkbox-grid">
           <label class="checkbox-item">
             <input type="checkbox" name="roles[]" value="Vendor">
@@ -519,6 +519,11 @@ mysqli_close($conn);
   }
 
   function validateForm() {
+    const rolesChecked = document.querySelectorAll('input[name="roles[]"]:checked').length;
+    if (rolesChecked === 0) {
+      alert('Please choose at least one way you want to be involved.');
+      return false;
+    }
     const lat = document.getElementById('serviceAreaLatitude').value;
     const lng = document.getElementById('serviceAreaLongitude').value;
     if (!lat || !lng) {
