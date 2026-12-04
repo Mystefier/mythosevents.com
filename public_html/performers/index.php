@@ -210,6 +210,7 @@
       <div class="section-title">Ready to Get Booked?</div>
       <p>Signing up takes less than two minutes. Tell us what you do, and we'll start looking for the right stage.</p>
       <a href="/join/" class="btn-primary">Join as Talent ✦</a>
+      <p style="margin-top:18px;font-size:13px;"><a href="/performers/agreement.php" style="color:var(--muted);">How getting paid works →</a></p>
     </div>
   </div>
 

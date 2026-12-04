@@ -186,6 +186,7 @@
       <div class="section-title">Ready to Start?</div>
       <p>Signing up takes less than two minutes, and your referral link and business card are ready the moment you're done.</p>
       <a href="/join/" class="btn-primary">Become an Affiliate ✦</a>
+      <p style="margin-top:18px;font-size:13px;"><a href="/affiliates/agreement.php" style="color:var(--muted);">How ticket-sales payouts work →</a></p>
     </div>
   </div>
 
