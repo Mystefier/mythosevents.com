@@ -47,6 +47,12 @@ foreach ($assets as $a) {
 }
 $needsVenueNudge = $hasVenueRole && !$hasVenueAsset;
 
+$talentRoleValues = ['Performer', 'Artist', 'Operations', 'volunteer', 'Other'];
+$hasTalentRole = count(array_intersect($talentRoleValues, $rolesList)) > 0;
+$hasAffiliateRole = in_array('Sales', $rolesList);
+$hasOrganizerRole = in_array('Organizer', $rolesList);
+$showPayoutTerms = $hasTalentRole || $hasAffiliateRole || $hasOrganizerRole;
+
 $isApproved = ($person['application_status'] ?? 'approved') === 'approved';
 $myEvents = [];
 if ($isApproved) {
@@ -290,6 +296,21 @@ if ($isApproved) {
       <a href="<?php echo htmlspecialchars($cardLink); ?>" class="btn btn-secondary">View My Business Card</a>
     </div>
   </div>
+
+  <?php if ($showPayoutTerms): ?>
+  <div class="card">
+    <h2>Payout Terms</h2>
+    <p style="font-size: 13px; color: var(--muted);">How ticket revenue gets split and paid out for a show.</p>
+    <div class="btn-row" style="margin-top: 16px;">
+      <?php if ($hasTalentRole || $hasOrganizerRole): ?>
+        <a href="/performers/agreement.php" class="btn btn-secondary">Talent Payout Terms</a>
+      <?php endif; ?>
+      <?php if ($hasAffiliateRole || $hasOrganizerRole): ?>
+        <a href="/affiliates/agreement.php" class="btn btn-secondary">Affiliate Payout Terms</a>
+      <?php endif; ?>
+    </div>
+  </div>
+  <?php endif; ?>
 
   <div class="card">
     <h2>Account</h2>
