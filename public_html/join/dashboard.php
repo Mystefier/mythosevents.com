@@ -313,6 +313,16 @@ if ($isApproved) {
   <?php endif; ?>
 
   <div class="card">
+    <h2>Coupons</h2>
+    <p style="font-size: 13px; color: var(--muted);">Create a coupon for others to distribute, or pick one up yourself and earn an incentive for every redemption.</p>
+    <div class="btn-row" style="margin-top: 16px;">
+      <a href="/coupons/index.php" class="btn btn-secondary">Browse Coupons</a>
+      <a href="/coupons/create.php" class="btn btn-secondary">Create a Coupon</a>
+      <a href="/coupons/mine.php" class="btn btn-secondary">My Coupons</a>
+    </div>
+  </div>
+
+  <div class="card">
     <h2>Account</h2>
     <div class="btn-row">
       <a href="delete-account.php" class="btn btn-danger">Delete My Account</a>

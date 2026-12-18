@@ -203,6 +203,7 @@ mysqli_close($conn);
   <div class="nav-links">
     <a href="dashboard.php">My Dashboard</a>
     <a href="/admin/events.php">Event Moderation</a>
+    <a href="/admin/coupons.php">Coupon Moderation</a>
     <a href="logout.php">Log Out</a>
   </div>
 </nav>
